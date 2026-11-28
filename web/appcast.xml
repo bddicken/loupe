@@ -4,21 +4,18 @@
     <title>Loupe</title>
     <link>https://loupe.pics/appcast.xml</link>
     <item>
-      <title>Loupe 1.0.13</title>
-      <pubDate>Fri, 27 Nov 2026 00:52:01 +0000</pubDate>
-      <sparkle:version>100</sparkle:version>
-      <sparkle:shortVersionString>1.0.13</sparkle:shortVersionString>
+      <title>Loupe 1.0.14</title>
+      <pubDate>Sat, 28 Nov 2026 21:18:15 +0000</pubDate>
+      <sparkle:version>104</sparkle:version>
+      <sparkle:shortVersionString>1.0.14</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description><![CDATA[
-<h2>Loupe 1.0.13</h2>
+<h2>Loupe 1.0.14</h2>
 <ul>
-  <li><strong>Choose the font and weight of text.</strong> A new menu in the editor toolbar sets the weight, from Light to Heavy, and the font: System, Rounded, Serif, Mono, or any font installed on your Mac. It applies to the selected text and to the text you add next, including text you're in the middle of typing.</li>
-  <li><strong>Turn drop shadows on or off.</strong> A new toolbar button controls the drop shadow of arrows, lines, rectangles, ellipses, pen strokes, text and counters, for the selected shape and the ones you draw next.</li>
-  <li><strong>Saved images match the editor.</strong> The editor showed a shadow behind every shape, but only text and counters had one in the saved image. Shapes now look the same in both. Shadows are on to begin with, so arrows and shapes are saved with the soft shadow you saw in the editor; turn it off with the new button.</li>
-  <li>Loupe remembers the font, weight and shadow you picked for the next screenshot.</li>
+  <li><strong>Close the editor after copying.</strong> A new setting, in Settings → Capture → Editor, closes the editor as soon as you copy the image with ⌘C or the Copy button, so you can paste it somewhere else right away. The copy has your edits, so the editor closes without asking to save them. It's off to begin with.</li>
 </ul>
       ]]></description>
-      <enclosure url="https://github.com/bddicken/loupe/releases/download/v1.0.13/Loupe-1.0.13.dmg" type="application/octet-stream" sparkle:edSignature="ex2U3TesSzhztjaZfCmFLgOyyeCPEEVBlR7y775OA+uuszCSf/aW1Uk8WD2MYd7kINVZXcjQ1OEVT0xg9A/eDA==" length="3461965" />
+      <enclosure url="https://github.com/bddicken/loupe/releases/download/v1.0.14/Loupe-1.0.14.dmg" type="application/octet-stream" sparkle:edSignature="6dJV4BPRt7iwdt9Q3C1gzsiRxDzDt1ECF/qWr2nsDTJxuHhx8Gyi/gB8cKkcsXsYA5KOfmxJncEh3P18R6btCQ==" length="3465001" />
     </item>
   </channel>
 </rss>
