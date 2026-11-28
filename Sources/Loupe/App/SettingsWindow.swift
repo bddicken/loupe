@@ -292,6 +292,7 @@ private struct SettingsPaneView: View {
     @AppStorage(Preferences.Key.playSound) private var playSound = true
     @AppStorage(Preferences.Key.imageFormat) private var imageFormat = ImageFormat.png.rawValue
     @AppStorage(Preferences.Key.timerSeconds) private var timerSeconds = 5
+    @AppStorage(Preferences.Key.closeEditorAfterCopy) private var closeEditorAfterCopy = false
     @AppStorage(Preferences.Key.recordingFormat) private var recordingFormat = RecordingFormat.mp4.rawValue
     @AppStorage(Preferences.Key.recordingFrameRate) private var recordingFrameRate = 60
     @AppStorage(Preferences.Key.recordingCountdown) private var recordingCountdown = true
@@ -367,6 +368,14 @@ private struct SettingsPaneView: View {
             }
             .pickerStyle(.segmented)
             .fixedSize()
+        }
+
+        Section {
+            Toggle("Close the editor after copying", isOn: $closeEditorAfterCopy)
+        } header: {
+            Text("Editor")
+        } footer: {
+            Text("Copying closes the window right away, without asking to save your edits.")
         }
 
         Section("Self-timer") {

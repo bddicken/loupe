@@ -80,9 +80,12 @@ enum ImageExport {
         try data.write(to: url, options: .atomic)
     }
 
+    /// Where copies go. The editor's checks swap in a private pasteboard, to leave the clipboard alone.
+    @MainActor static var pasteboard = NSPasteboard.general
+
     @MainActor
     static func copyToPasteboard(_ image: CGImage, scale: CGFloat) {
-        let pasteboard = NSPasteboard.general
+        let pasteboard = Self.pasteboard
         pasteboard.clearContents()
         let nsImage = NSImage(cgImage: image, size: NSSize(width: CGFloat(image.width) / scale, height: CGFloat(image.height) / scale))
         if let png = data(for: image, format: .png, scale: scale) {

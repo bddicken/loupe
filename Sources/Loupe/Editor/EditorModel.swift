@@ -177,6 +177,9 @@ final class EditorModel: ObservableObject {
     /// Finishes any typing and gives the annotation canvas keyboard focus (set by the
     /// canvas), so tool keys, Delete and the arrow keys reach it.
     var focusCanvas: (() -> Void)?
+    /// Closes the editor's window without asking about unsaved changes (set by its
+    /// window controller), for the "Close the editor after copying" setting.
+    var closeWindow: (() -> Void)?
 
     private var undoStack: [EditState] = []
     private var redoStack: [EditState] = []
@@ -1108,7 +1111,11 @@ final class EditorModel: ObservableObject {
         commitTextEditing?()
         guard let image = renderFullResolution() else { return }
         ImageExport.copyToPasteboard(image, scale: screenshot.scale)
-        showToast("Copied to clipboard")
+        if Preferences.closeEditorAfterCopy, let closeWindow {
+            closeWindow()
+        } else {
+            showToast("Copied to clipboard")
+        }
     }
 
     /// Saves over the screenshot's file (or a new file in the save folder).

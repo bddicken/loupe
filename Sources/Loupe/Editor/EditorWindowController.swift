@@ -6,7 +6,7 @@ import SwiftUI
 final class EditorWindowController: NSWindowController, NSWindowDelegate {
     private static var open: [EditorWindowController] = []
 
-    private let model: EditorModel
+    let model: EditorModel
     private var cancellables: Set<AnyCancellable> = []
 
     static func open(_ screenshot: Screenshot) {
@@ -18,7 +18,8 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    private init(screenshot: Screenshot) {
+    /// `open(_:)` is how the app shows an editor; the editor's checks build one without showing it.
+    init(screenshot: Screenshot) {
         model = EditorModel(screenshot: screenshot)
         let window = EditorWindow(model: model)
         super.init(window: window)
@@ -45,6 +46,13 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
             .sink { [weak self] _ in self?.updateTitle() }
             .store(in: &cancellables)
         updateTitle()
+
+        // The copy is what's kept, so this skips the unsaved-changes sheet (`close`, not
+        // `performClose`). Deferred a turn so the window isn't torn down inside the click
+        // or key press that copied.
+        model.closeWindow = { [weak self] in
+            DispatchQueue.main.async { self?.window?.close() }
+        }
     }
 
     @available(*, unavailable)
