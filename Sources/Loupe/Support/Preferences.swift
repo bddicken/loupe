@@ -44,6 +44,7 @@ enum Preferences {
         static let annotationShadow = "annotationShadow"
         static let annotationFont = "annotationFont"
         static let annotationFontWeight = "annotationFontWeight"
+        static let closeEditorAfterCopy = "closeEditorAfterCopy"
     }
 
     static func registerDefaults() {
@@ -62,6 +63,7 @@ enum Preferences {
             Key.recordMicrophone: false,
             Key.recordSystemAudio: false,
             Key.annotationShadow: true,
+            Key.closeEditorAfterCopy: false,
         ])
     }
 
@@ -83,6 +85,7 @@ enum Preferences {
     static var autoSave: Bool { registered { UserDefaults.standard.bool(forKey: Key.autoSave) } }
     static var copyToClipboard: Bool { registered { UserDefaults.standard.bool(forKey: Key.copyToClipboard) } }
     static var showQuickAccess: Bool { registered { UserDefaults.standard.bool(forKey: Key.showQuickAccess) } }
+    static var closeEditorAfterCopy: Bool { registered { UserDefaults.standard.bool(forKey: Key.closeEditorAfterCopy) } }
     static var playSound: Bool { registered { UserDefaults.standard.bool(forKey: Key.playSound) } }
     static var timerSeconds: Int { registered { UserDefaults.standard.integer(forKey: Key.timerSeconds) } }
     static var recordingFrameRate: Int { registered { UserDefaults.standard.integer(forKey: Key.recordingFrameRate) } }

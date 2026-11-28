@@ -380,6 +380,39 @@ enum TestEditor {
         await drag(CGPoint(x: 500, y: 400), CGPoint(x: 620, y: 480))
         check("zoomed in: dragging on the visible canvas draws", count == n + 1 && model.state.annotations.last?.kind == .rectangle)
 
+        // --- "Close the editor after copying": ⌘C closes the editor only with the setting on,
+        // and then without the unsaved-changes sheet. These editors are real ones (window
+        // controller and all) that are never shown, and copies go to a private pasteboard.
+        final class Flag { var isSet = false }
+        let clipboard = NSPasteboard.withUniqueName()
+        ImageExport.pasteboard = clipboard
+        for closes in [false, true] {
+            UserDefaults.standard.set(closes, forKey: Preferences.Key.closeEditorAfterCopy)
+            let label = "close after copy \(closes ? "on" : "off")"
+            let controller = EditorWindowController(screenshot: Screenshot(image: context.makeImage()!, scale: 2))
+            guard let editor = controller.window as? EditorWindow else {
+                check("\(label): the editor has its window", false)
+                continue
+            }
+            let closed = Flag()
+            let observer = NotificationCenter.default.addObserver(
+                forName: NSWindow.willCloseNotification, object: editor, queue: nil
+            ) { _ in closed.isSet = true }
+            controller.model.apply(.rotateRight)
+            check("\(label): the edit is unsaved", controller.model.isDirty)
+            clipboard.clearContents()
+            editor.copy(nil)
+            await pause(0.3)
+            check("\(label): ⌘C copies the image", clipboard.data(forType: .png) != nil)
+            check("\(label): the editor \(closes ? "closes" : "stays open")", closed.isSet == closes)
+            check("\(label): nothing asks about the unsaved edit", editor.attachedSheet == nil)
+            check("\(label): \(closes ? "no toast" : "the toast says it copied")", (controller.model.toast != nil) == !closes)
+            NotificationCenter.default.removeObserver(observer)
+            if !closed.isSet { editor.close() }
+        }
+        UserDefaults.standard.removeObject(forKey: Preferences.Key.closeEditorAfterCopy)
+        clipboard.releaseGlobally()
+
         window.orderOut(nil)
         print(failed == 0 ? "Editor checks: all \(passed) passed" : "Editor checks: \(failed) of \(passed + failed) FAILED")
         exit(failed == 0 ? 0 : 1)
